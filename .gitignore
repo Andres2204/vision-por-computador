@@ -20,5 +20,19 @@ sam_b.pt
 /highway/
 
 plan-parcial-2.pdf
-/guia-5/parcial-2/data/yolo/images/
-/guia-5/parcial-2/data/yolo/labels/
+
+# Parcial 2 - datos derivados y artefactos pesados
+/guia-5/parcial-2/data/yolo/
+/guia-5/parcial-2/results/yolo/train_*/weights/
+# Excepcion: solo el mejor peso del modelo entrenado con el 100% del train
+!/guia-5/parcial-2/results/yolo/train_100/weights/
+/guia-5/parcial-2/results/yolo/train_100/weights/*.pt
+!/guia-5/parcial-2/results/yolo/train_100/weights/best.pt
+/guia-5/parcial-2/results/yolo/train_*/*.jpg
+/guia-5/parcial-2/results/yolo/train_*/*.png
+/guia-5/parcial-2/results/yolo/val_*/
+/guia-5/parcial-2/results/yolo/train_*.txt
+/guia-5/parcial-2/results/yolo/data_*.yaml
+/guia-5/parcial-2/results/yolo/train_*/args.yaml
+/guia-5/yolov8s.pt
+/weights/yolo26n.pt
