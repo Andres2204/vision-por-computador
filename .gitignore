@@ -22,3 +22,4 @@ sam_b.pt
 plan-parcial-2.pdf
 /guia-5/parcial-2/data/yolo/images/
 /guia-5/parcial-2/data/yolo/labels/
+*.pt
