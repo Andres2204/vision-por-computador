@@ -1,0 +1,9 @@
+modelo,prompt,F1,umbral,segundos
+yoloworld,ship,0.0,0.05,15.0
+yoloworld,boat,0.0,0.05,8.6
+yoloworld,ship+boat+vessel,0.0,0.05,14.4
+yoloworld,a ship seen from above,0.0147,0.1,8.8
+gdino,ship,0.1126,0.15,80.9
+gdino,boat,0.1219,0.2,90.0
+gdino,ship+boat+vessel,0.2269,0.35,95.3
+gdino,a ship seen from above,0.1762,0.4,93.1
