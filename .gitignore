@@ -35,5 +35,15 @@ plan-parcial-2.pdf
 /guia-5/parcial-2/results/yolo/data_*.yaml
 /guia-5/parcial-2/results/yolo/train_*/args.yaml
 /guia-5/yolov8s.pt
-/weights/yolo26n.pt
+/weights/
 /guia-5/yolov8s-worldv2.pt
+**/__pycache__/
+
+# Fine-tuning YOLO-World
+/guia-5/finetune/weights/
+/guia-5/finetune/__pycache__/
+/guia-5/finetune/train_yoloworld.log
+/guia-5/parcial-2/results/finetune/yoloworld_ft/weights/last.pt
+/guia-5/parcial-2/results/finetune/yoloworld_ft/*.jpg
+/guia-5/parcial-2/results/finetune/yoloworld_ft/*.png
+/guia-5/parcial-2/results/finetune/yoloworld_ft/args.yaml

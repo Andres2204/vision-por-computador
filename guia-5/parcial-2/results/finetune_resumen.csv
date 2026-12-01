@@ -1,0 +1,2 @@
+key,name,short,family,kind,pct,n_train,params,ms_img,gpu,prompt,f1_val,threshold,iou_mean_tp,iou_mean_gt,iou_median_tp,iou_mean_tp_ci_inf,iou_mean_tp_ci_sup,iou_mean_gt_ci_inf,iou_mean_gt_ci_sup
+yoloworld_ft,YOLO-World v2-s fine-tuned (100 %),YOLO-World FT,YOLO-World v2-s,finetuned,100,3877,12759880,79.22522406733711,NVIDIA GeForce RTX 4070 Laptop GPU,ship,0.7367149758454107,0.35,0.7333569220293348,0.5351554401611027,0.7397423982620239,0.7204017766016094,0.7473895058810716,0.5016376932587522,0.5679361714041148

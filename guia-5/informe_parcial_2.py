@@ -190,14 +190,23 @@ def figure(path: Path, caption: str, styles, max_height: float):
 def build_report() -> Path:
     data = json.loads(METRICS.read_text(encoding="utf-8"))
     models = {m["key"]: m for m in data["models"]}
-    order = ["yoloworld", "gdino", "yolo_10", "yolo_25", "yolo_50", "yolo_100"]
-    ordered = [models[k] for k in order]
+    order = [
+        "yoloworld",
+        "yoloworld_ft",
+        "gdino",
+        "yolo_10",
+        "yolo_25",
+        "yolo_50",
+        "yolo_100",
+    ]
+    ordered = [models[k] for k in order if k in models]
     yolo = [models[k] for k in ("yolo_10", "yolo_25", "yolo_50", "yolo_100")]
     best_yolo = max(yolo, key=lambda m: m["map50"])
     best_zs = max((models[k] for k in ("yoloworld", "gdino")), key=lambda m: m["map50"])
     worst_zs = min((models[k] for k in ("yoloworld", "gdino")), key=lambda m: m["map50"])
     y10, y25, y50, y100 = (models[k] for k in ("yolo_10", "yolo_25", "yolo_50", "yolo_100"))
     yw, gd = models["yoloworld"], models["gdino"]
+    ywft = models.get("yoloworld_ft")
     ds = data["dataset"]
     protocol = data["protocol"]
     crossing = data["data_curve"]
@@ -211,10 +220,10 @@ def build_report() -> Path:
     story.append(
         Paragraph(
             "Comparamos un detector supervisado (YOLOv8s entrenado con 10, 25, 50 y 100 % del train de "
-            "MASATI-v2) con dos detectores de vocabulario abierto usados sin entrenar: YOLO-World v2-s y "
-            "Grounding DINO Tiny. Los tres reciben texto relacionado con «ship»; los zero-shot no ven "
-            "ninguna imagen de MASATI durante el ajuste. Todos se evalúan sobre el mismo test y con el "
-            "mismo evaluador.",
+            "MASATI-v2) con dos detectores de vocabulario abierto: YOLO-World v2-s, evaluado en zero-shot "
+            "y también fine-tuneado sobre la clase ship, y Grounding DINO Tiny en zero-shot. Todos reciben "
+            "texto relacionado con «ship» y se evalúan sobre el mismo test y con el mismo evaluador. El "
+            "fine-tuning de YOLO-World lo especializa en barcos y no pretende conservar vocabulario abierto.",
             styles["Body"],
         )
     )
@@ -240,6 +249,14 @@ def build_report() -> Path:
         "del área de la imagen. Los modelos fundacionales fueron entrenados sobre todo con fotografías "
         "a nivel del suelo; desde arriba, un barco es una mancha de pocos píxeles.",
     ]
+    if ywft is not None:
+        summary.insert(
+            1,
+            f"<b>YOLO-World fine-tuned cambia el resultado:</b> mAP50 {dec(ywft['map50'])}, "
+            f"F1 {dec(ywft['f1'])} e IoU medio TP {dec(ywft['iou_mean_tp'])}. Supera con claridad "
+            f"al zero-shot (mAP50 {dec(yw['map50'])}, F1 {dec(yw['f1'])}) y se acerca al detector "
+            "supervisado, aunque sigue por debajo de YOLOv8s 100 %.",
+        )
     for bit in summary:
         story.append(Paragraph(f"• {bit}", styles["Body"]))
 
@@ -266,6 +283,17 @@ def build_report() -> Path:
             "medianos (32²–96² px), recall por categoría, matriz de confusión 2×2 por imagen, falsos "
             "positivos por imagen negativa y por tipo de fondo, e IC 95 % de F1 por bootstrap de 1.000 "
             "remuestreos de imágenes.",
+            styles["Body"],
+        )
+    )
+    story.append(
+        Paragraph(
+            "Además se reporta el IoU como métrica agregada. <b>IoU medio TP</b> promedia el IoU de los "
+            "verdaderos positivos al umbral de confianza elegido y mide la calidad de localización entre "
+            "los aciertos. <b>IoU medio GT</b> toma, para cada caja real, el máximo IoU con alguna "
+            "predicción; si el barco no se detecta, cuenta como 0, de modo que combina localización y "
+            "recall. Ambos se acompañan de IC 95 % por bootstrap de imágenes y de un desglose por "
+            "categoría positiva.",
             styles["Body"],
         )
     )
@@ -310,12 +338,17 @@ def build_report() -> Path:
     # ---------------------------------------------------------------- modelos
     story.append(Paragraph("Modelos y umbrales", styles["H2es"]))
     rows = [["Modelo", "Tipo", "Parámetros", "Train", "Umbral", "Prompt"]]
+    type_labels = {
+        "zero_shot": "Zero-shot",
+        "supervised": "Supervisado",
+        "finetuned": "Fine-tuned",
+    }
     for m in ordered:
         prompt = m.get("prompt", "—")
         rows.append(
             [
                 Paragraph(m["name"], styles["Cell"]),
-                "Supervisado" if m["pct"] > 0 else "Zero-shot",
+                type_labels.get(m.get("kind"), "Supervisado" if m["pct"] > 0 else "Zero-shot"),
                 num(m["params"]),
                 num(m["n_train"]),
                 dec(m["threshold"], 2),
@@ -325,16 +358,30 @@ def build_report() -> Path:
     story.append(table(rows, [4.7 * cm, 2.1 * cm, 2.2 * cm, 1.7 * cm, 1.5 * cm, 4.2 * cm], align_right_from=2))
     story.append(
         Paragraph(
-            "Tabla 2. Configuración de los seis modelos. El umbral es el que maximiza F1 en validación; "
-            "los parámetros de los zero-shot incluyen el codificador de texto cuando aplica. "
-            "YOLO-World y GDINO se usaron sin ajuste fino en MASATI.",
+            "Tabla 2. Configuración de los modelos evaluados. El umbral es el que maximiza F1 en validación; "
+            "los parámetros de los zero-shot incluyen el codificador de texto cuando aplica. YOLO-World "
+            "fine-tuned se entrenó solo con la clase ship; GDINO y YOLO-World zero-shot no vieron MASATI.",
             styles["Caption"],
         )
     )
 
     # ---------------------------------------------------------------- resultados
     story.append(Paragraph("Resultados en test", styles["H2es"]))
-    rows = [["Modelo", "Datos", "P", "R", "F1 (IC 95 %)", "mAP50", "mAP50-95", "FP/img neg.", "ms/img"]]
+    rows = [
+        [
+            "Modelo",
+            "Datos",
+            "P",
+            "R",
+            "F1 (IC 95 %)",
+            "mAP50",
+            "mAP50-95",
+            "IoU TP",
+            "IoU GT",
+            "FP/img neg.",
+            "ms/img",
+        ]
+    ]
     for m in ordered:
         rows.append(
             [
@@ -345,6 +392,8 @@ def build_report() -> Path:
                 ci(m),
                 dec(m["map50"]),
                 dec(m["map50_95"]),
+                dec(m.get("iou_mean_tp")),
+                dec(m.get("iou_mean_gt")),
                 dec(m["fp_per_neg_image"]),
                 ms(m["ms_img"]),
             ]
@@ -352,23 +401,49 @@ def build_report() -> Path:
     story.append(
         table(
             rows,
-            [4.2 * cm, 1.2 * cm, 1.2 * cm, 1.2 * cm, 3.2 * cm, 1.3 * cm, 1.4 * cm, 1.6 * cm, 1.3 * cm],
+            [
+                3.7 * cm,
+                1.0 * cm,
+                1.0 * cm,
+                1.0 * cm,
+                2.8 * cm,
+                1.1 * cm,
+                1.2 * cm,
+                1.2 * cm,
+                1.2 * cm,
+                1.3 * cm,
+                1.1 * cm,
+            ],
             align_right_from=1,
         )
     )
     story.append(
         Paragraph(
             "Tabla 3. Resultados en test. P/R/F1 a IoU 0,5 con el umbral elegido en validación; mAP "
-            "independiente del umbral. FP/img neg. = cajas falsas por imagen sin barco. La velocidad se "
-            "midió en GPUs distintas (YOLO en RTX 4070 Laptop; zero-shot en Tesla T4), así que la última "
-            "columna es una referencia, no una comparación estricta.",
+            "independiente del umbral. IoU TP promedia los verdaderos positivos; IoU GT promedia el "
+            "máximo IoU por caja real y cuenta los barcos no detectados como 0. FP/img neg. = cajas "
+            "falsas por imagen sin barco. La velocidad se midió en GPUs distintas (YOLO en RTX 4070 "
+            "Laptop; zero-shot en Tesla T4), así que la última columna es una referencia.",
             styles["Caption"],
         )
     )
 
     story.append(Paragraph("AP50 por tamaño y recall por categoría", styles["H2es"]))
-    rows = [["Modelo", "AP50 small", "AP50 medium", "Recall ship", "Recall coast_ship", "Recall multi"]]
+    rows = [
+        [
+            "Modelo",
+            "AP50 small",
+            "AP50 medium",
+            "Recall ship",
+            "Recall coast_ship",
+            "Recall multi",
+            "IoU ship",
+            "IoU coast_ship",
+            "IoU multi",
+        ]
+    ]
     for m in ordered:
+        by_cat = m.get("iou_by_category") or {}
         rows.append(
             [
                 Paragraph(m["name"], styles["Cell"]),
@@ -377,13 +452,33 @@ def build_report() -> Path:
                 pct(m["per_category_recall"]["ship"]),
                 pct(m["per_category_recall"]["coast_ship"]),
                 pct(m["per_category_recall"]["multi"]),
+                dec(by_cat.get("ship", {}).get("mean_tp")),
+                dec(by_cat.get("coast_ship", {}).get("mean_tp")),
+                dec(by_cat.get("multi", {}).get("mean_tp")),
             ]
         )
-    story.append(table(rows, [4.7 * cm, 2.1 * cm, 2.3 * cm, 2.2 * cm, 2.7 * cm, 2.1 * cm], align_right_from=1))
+    story.append(
+        table(
+            rows,
+            [
+                3.7 * cm,
+                1.5 * cm,
+                1.6 * cm,
+                1.6 * cm,
+                1.7 * cm,
+                1.5 * cm,
+                1.4 * cm,
+                1.5 * cm,
+                1.4 * cm,
+            ],
+            align_right_from=1,
+        )
+    )
     story.append(
         Paragraph(
-            "Tabla 4. AP50 para objetos pequeños y medianos, y recall por categoría a IoU 0,5. Las cajas "
-            "pequeñas son el caso dominante en MASATI y separan claramente a YOLO de los fundacionales.",
+            "Tabla 4. AP50 para objetos pequeños y medianos, recall por categoría a IoU 0,5 e IoU medio "
+            "TP por categoría. Las cajas pequeñas son el caso dominante en MASATI y separan claramente a "
+            "YOLO de los fundacionales.",
             styles["Caption"],
         )
     )
@@ -445,6 +540,14 @@ def build_report() -> Path:
         "celda de velocidad no coincide con el tiempo de la inferencia completa. Para la diapositiva "
         "conviene presentar la velocidad como referencia y no como conclusión.",
     ]
+    if ywft is not None:
+        bullets.insert(
+            1,
+            f"<b>El fine-tuning rescata a YOLO-World.</b> Pasa de mAP50 {dec(yw['map50'])} y F1 "
+            f"{dec(yw['f1'])} a mAP50 {dec(ywft['map50'])} y F1 {dec(ywft['f1'])}. Su IoU medio TP "
+            f"es {dec(ywft['iou_mean_tp'])} y su IoU medio GT {dec(ywft['iou_mean_gt'])}; la mejora "
+            "es real, pero todavía queda por debajo de YOLOv8s 100 %.",
+        )
     for bit in bullets:
         story.append(Paragraph(f"• {bit}", styles["Body"]))
 
@@ -472,8 +575,8 @@ def build_report() -> Path:
     story.append(Paragraph("Precisión, recall, F1 y matrices de confusión", styles["H2es"]))
     story.append(figure(FIGURAS / "05_barras_prf1.png",
                         "Figura 5. Precisión, recall y F1 en test. Las barras de error son el IC 95 % de "
-                        "F1 por bootstrap de imágenes. YOLO-World queda en cero en las tres métricas.",
-                        styles, 7.5 * cm))
+                        "F1 por bootstrap de imágenes. YOLO-World zero-shot queda en cero; el modelo "
+                        "fine-tuned recupera señal y se acerca a YOLO.", styles, 7.5 * cm))
     story.append(figure(FIGURAS / "06_matrices_confusion.png",
                         "Figura 6. Matrices de confusión por imagen (hay barco / no hay barco) sobre las "
                         "831 imágenes de test. GDINO dispara los falsos positivos; YOLO 100 % es el más "
@@ -505,10 +608,15 @@ def build_report() -> Path:
     story.append(PageBreak())
     story.append(Paragraph("Velocidad y conclusiones", styles["H2es"]))
     story.append(figure(FIGURAS / "10_velocidad_map.png",
-                        "Figura 10. Velocidad registrada frente a mAP50. Los puntos azules son YOLO en "
-                        "RTX 4070 Laptop; los naranjas, zero-shot en T4. Las GPUs son distintas: sirve "
-                        "para ordenar magnitudes, no para declarar un ganador de eficiencia.",
+                        "Figura 10. Velocidad registrada frente a mAP50. Los puntos azules son YOLO y "
+                        "YOLO-World fine-tuned en RTX 4070 Laptop; los naranjas, zero-shot en T4. Las GPUs "
+                        "son distintas: sirve para ordenar magnitudes, no para declarar un ganador de "
+                        "eficiencia.",
                         styles, 9.0 * cm))
+    story.append(figure(FIGURAS / "11_iou_medio.png",
+                        "Figura 11. IoU medio de los verdaderos positivos y de las cajas reales, con IC "
+                        "95 % por bootstrap de imágenes. IoU TP mide localización entre aciertos; IoU GT "
+                        "incluye los barcos no detectados como IoU 0.", styles, 7.5 * cm))
     conclusions = [
         f"<b>El mejor detector es YOLOv8s con el 100 % del train</b> (mAP50 {dec(y100['map50'])}, "
         f"mAP50-95 {dec(y100['map50_95'])}, F1 {dec(y100['f1'])}). La mejora sobre el 10 % es clara "
@@ -523,6 +631,14 @@ def build_report() -> Path:
         "lotes en una RTX 4070 y el zero-shot imagen por imagen en una T4. Para una conclusión de "
         "eficiencia hay que repetir las tres inferencias en la misma GPU y con el mismo tamaño de lote.",
     ]
+    if ywft is not None:
+        conclusions.insert(
+            1,
+            f"<b>YOLO-World fine-tuned es una alternativa viable, no un reemplazo del detector "
+            f"supervisado.</b> Alcanza mAP50 {dec(ywft['map50'])} y F1 {dec(ywft['f1'])}, muy por "
+            f"encima del zero-shot, pero por debajo de YOLOv8s 100 % (mAP50 {dec(y100['map50'])}). "
+            "El costo es que deja de ser un detector open-vocabulary: queda especializado en ship.",
+        )
     for bit in conclusions:
         story.append(Paragraph(f"• {bit}", styles["Body"]))
 
@@ -541,6 +657,11 @@ def build_report() -> Path:
         "El AP se implementó con interpolación de 101 puntos y emparejamiento voraz, equivalente a COCO "
         "para una sola clase; no se usó pycocotools. Las diferencias esperadas son pequeñas, pero no es "
         "una réplica exacta del evaluador oficial.",
+        "YOLO-World fine-tuned se entrenó con una sola clase (ship). El modelo resultante es un detector "
+        "especializado y no conserva la capacidad open-vocabulary del checkpoint original; el zero-shot "
+        "se mantiene como línea base separada.",
+        "El IoU medio TP solo considera los aciertos y no penaliza los falsos negativos; por eso se "
+        "reporta junto con IoU medio GT, que cuenta los barcos no detectados como IoU 0.",
     ]
     for bit in limitations:
         story.append(Paragraph(f"• {bit}", styles["Small"]))
@@ -565,7 +686,8 @@ def build_report() -> Path:
     story.append(
         Paragraph(
             "Artefactos: `guia-5/parcial-2/results/metrics.json`, `modelos_test.csv`, "
-            "`prompts_zero_shot.csv` y las figuras en `guia-5/parcial-2/figuras/`. "
+            "`finetune_resumen.csv`, `prompts_zero_shot.csv`, las predicciones en "
+            "`guia-5/parcial-2/preds/` y las figuras en `guia-5/parcial-2/figuras/`. "
             "El cuaderno `guia-5/reporte_parcial_2.ipynb` reproduce las tablas y figuras.",
             styles["Tiny"],
         )

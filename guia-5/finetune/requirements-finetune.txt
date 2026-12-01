@@ -1,0 +1,6 @@
+# Dependencias adicionales para el fine-tuning de YOLO-World.
+# El resto (torch, ultralytics, pandas, matplotlib, pyyaml, pillow) ya está en el entorno del proyecto.
+git+https://github.com/ultralytics/CLIP.git
+ftfy
+regex
+reportlab

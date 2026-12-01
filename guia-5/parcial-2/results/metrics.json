@@ -39,6 +39,12 @@
       0.9,
       0.95
     ],
+    "iou_metric": {
+      "primary": "iou_mean_tp: IoU medio de los TP al umbral de confianza elegido",
+      "secondary": "iou_mean_gt: max IoU por caja real; los FN cuentan como 0",
+      "match_iou": 0.5,
+      "bootstrap": 1000
+    },
     "bootstrap": 1000,
     "clip_predictions": [
       0,
@@ -6701,6 +6707,7 @@
       "name": "YOLOv8s 10 %",
       "short": "YOLO 10 %",
       "family": "YOLOv8s",
+      "kind": "supervised",
       "pct": 10,
       "n_train": 387,
       "params": 11135987,
@@ -6737,6 +6744,14 @@
         0.5461753446534677,
         0.6652720410197978
       ],
+      "iou_mean_tp_ci": [
+        0.7048464200014969,
+        0.7350202440368475
+      ],
+      "iou_mean_gt_ci": [
+        0.448083142068645,
+        0.5214115133194727
+      ],
       "tp": 287,
       "fp": 153,
       "fn": 188,
@@ -6749,15 +6764,40 @@
         "fn": 82,
         "tn": 468
       },
+      "iou_mean_tp": 0.7202355114009737,
+      "iou_median_tp": 0.7225766777992249,
+      "iou_p25_tp": 0.6355441808700562,
+      "iou_p75_tp": 0.8051623106002808,
+      "iou_mean_gt": 0.48408001592284755,
+      "iou_by_category": {
+        "ship": {
+          "mean_tp": 0.7521437262043809,
+          "mean_gt": 0.5217782137068835,
+          "n_tp": 99,
+          "n_gt": 154
+        },
+        "coast_ship": {
+          "mean_tp": 0.7200923597111422,
+          "mean_gt": 0.42090492084354697,
+          "n_tp": 85,
+          "n_gt": 167
+        },
+        "multi": {
+          "mean_tp": 0.6896845854601814,
+          "mean_gt": 0.5148898757897414,
+          "n_tp": 103,
+          "n_gt": 154
+        }
+      },
       "per_category_recall": {
         "ship": 0.6428571428571429,
-        "multi": 0.6688311688311688,
-        "coast_ship": 0.5089820359281437
+        "coast_ship": 0.5089820359281437,
+        "multi": 0.6688311688311688
       },
       "per_category_gt": {
         "ship": 154,
-        "multi": 154,
-        "coast_ship": 167
+        "coast_ship": 167,
+        "multi": 154
       },
       "fp_boxes_neg": 22,
       "fp_images_neg": 16,
@@ -6793,15 +6833,40 @@
           "fn": 78,
           "tn": 471
         },
+        "iou_mean_tp": 0.7173970029370426,
+        "iou_median_tp": 0.7138617038726807,
+        "iou_p25_tp": 0.6389523148536682,
+        "iou_p75_tp": 0.8152605295181274,
+        "iou_mean_gt": 0.5035353746536552,
+        "iou_by_category": {
+          "ship": {
+            "mean_tp": 0.7340011520911072,
+            "mean_gt": 0.5815800138108143,
+            "n_tp": 118,
+            "n_gt": 154
+          },
+          "coast_ship": {
+            "mean_tp": 0.7065812633796171,
+            "mean_gt": 0.41984433445966607,
+            "n_tp": 88,
+            "n_gt": 165
+          },
+          "multi": {
+            "mean_tp": 0.7056818341099939,
+            "mean_gt": 0.5168946821298173,
+            "n_tp": 86,
+            "n_gt": 134
+          }
+        },
         "per_category_recall": {
           "ship": 0.7662337662337663,
-          "multi": 0.6417910447761194,
-          "coast_ship": 0.5333333333333333
+          "coast_ship": 0.5333333333333333,
+          "multi": 0.6417910447761194
         },
         "per_category_gt": {
           "ship": 154,
-          "multi": 134,
-          "coast_ship": 165
+          "coast_ship": 165,
+          "multi": 134
         },
         "fp_boxes_neg": 22,
         "fp_images_neg": 15,
@@ -6830,6 +6895,7 @@
       "name": "YOLOv8s 25 %",
       "short": "YOLO 25 %",
       "family": "YOLOv8s",
+      "kind": "supervised",
       "pct": 25,
       "n_train": 969,
       "params": 11135987,
@@ -6866,6 +6932,14 @@
         0.6432608467275974,
         0.7397968160871387
       ],
+      "iou_mean_tp_ci": [
+        0.7163908950711803,
+        0.743599998590808
+      ],
+      "iou_mean_gt_ci": [
+        0.5119206814433304,
+        0.5747904115149165
+      ],
       "tp": 328,
       "fp": 100,
       "fn": 147,
@@ -6878,15 +6952,40 @@
         "fn": 67,
         "tn": 474
       },
+      "iou_mean_tp": 0.729749383541142,
+      "iou_median_tp": 0.7415319681167603,
+      "iou_p25_tp": 0.6434382200241089,
+      "iou_p75_tp": 0.8113857507705688,
+      "iou_mean_gt": 0.5436745525425987,
+      "iou_by_category": {
+        "ship": {
+          "mean_tp": 0.7749848981865314,
+          "mean_gt": 0.6192761893783297,
+          "n_tp": 119,
+          "n_gt": 154
+        },
+        "coast_ship": {
+          "mean_tp": 0.7214082234784176,
+          "mean_gt": 0.4569096748388099,
+          "n_tp": 95,
+          "n_gt": 167
+        },
+        "multi": {
+          "mean_tp": 0.6894808218144534,
+          "mean_gt": 0.5621621012687683,
+          "n_tp": 114,
+          "n_gt": 154
+        }
+      },
       "per_category_recall": {
         "ship": 0.7727272727272727,
-        "multi": 0.7402597402597403,
-        "coast_ship": 0.5688622754491018
+        "coast_ship": 0.5688622754491018,
+        "multi": 0.7402597402597403
       },
       "per_category_gt": {
         "ship": 154,
-        "multi": 154,
-        "coast_ship": 167
+        "coast_ship": 167,
+        "multi": 154
       },
       "fp_boxes_neg": 13,
       "fp_images_neg": 10,
@@ -6922,15 +7021,40 @@
           "fn": 82,
           "tn": 478
         },
+        "iou_mean_tp": 0.7328728500702609,
+        "iou_median_tp": 0.7404980659484863,
+        "iou_p25_tp": 0.6548141837120056,
+        "iou_p75_tp": 0.8104543685913086,
+        "iou_mean_gt": 0.515647150526773,
+        "iou_by_category": {
+          "ship": {
+            "mean_tp": 0.7769949953418133,
+            "mean_gt": 0.621611203853186,
+            "n_tp": 121,
+            "n_gt": 154
+          },
+          "coast_ship": {
+            "mean_tp": 0.7075351428711552,
+            "mean_gt": 0.42055643209905336,
+            "n_tp": 87,
+            "n_gt": 165
+          },
+          "multi": {
+            "mean_tp": 0.6955585756472179,
+            "mean_gt": 0.5109568843201026,
+            "n_tp": 84,
+            "n_gt": 134
+          }
+        },
         "per_category_recall": {
           "ship": 0.7857142857142857,
-          "multi": 0.6268656716417911,
-          "coast_ship": 0.5272727272727272
+          "coast_ship": 0.5272727272727272,
+          "multi": 0.6268656716417911
         },
         "per_category_gt": {
           "ship": 154,
-          "multi": 134,
-          "coast_ship": 165
+          "coast_ship": 165,
+          "multi": 134
         },
         "fp_boxes_neg": 10,
         "fp_images_neg": 8,
@@ -6959,6 +7083,7 @@
       "name": "YOLOv8s 50 %",
       "short": "YOLO 50 %",
       "family": "YOLOv8s",
+      "kind": "supervised",
       "pct": 50,
       "n_train": 1938,
       "params": 11135987,
@@ -6995,6 +7120,14 @@
         0.6652255765967294,
         0.7640297945469993
       ],
+      "iou_mean_tp_ci": [
+        0.7220908029504222,
+        0.7482039057934221
+      ],
+      "iou_mean_gt_ci": [
+        0.5324253622899473,
+        0.5963104885805727
+      ],
       "tp": 340,
       "fp": 108,
       "fn": 135,
@@ -7007,15 +7140,40 @@
         "fn": 69,
         "tn": 474
       },
+      "iou_mean_tp": 0.7348272193880642,
+      "iou_median_tp": 0.7347496747970581,
+      "iou_p25_tp": 0.6607891321182251,
+      "iou_p75_tp": 0.8211020231246948,
+      "iou_mean_gt": 0.565671081840992,
+      "iou_by_category": {
+        "ship": {
+          "mean_tp": 0.7696885826173893,
+          "mean_gt": 0.6249400258983497,
+          "n_tp": 121,
+          "n_gt": 154
+        },
+        "coast_ship": {
+          "mean_tp": 0.735413255715611,
+          "mean_gt": 0.4729630133125953,
+          "n_tp": 99,
+          "n_gt": 167
+        },
+        "multi": {
+          "mean_tp": 0.6991918648282687,
+          "mean_gt": 0.6069362120968955,
+          "n_tp": 120,
+          "n_gt": 154
+        }
+      },
       "per_category_recall": {
         "ship": 0.7857142857142857,
-        "multi": 0.7792207792207793,
-        "coast_ship": 0.592814371257485
+        "coast_ship": 0.592814371257485,
+        "multi": 0.7792207792207793
       },
       "per_category_gt": {
         "ship": 154,
-        "multi": 154,
-        "coast_ship": 167
+        "coast_ship": 167,
+        "multi": 154
       },
       "fp_boxes_neg": 13,
       "fp_images_neg": 10,
@@ -7051,15 +7209,40 @@
           "fn": 75,
           "tn": 475
         },
+        "iou_mean_tp": 0.7406872673125207,
+        "iou_median_tp": 0.753486156463623,
+        "iou_p25_tp": 0.6625033617019653,
+        "iou_p75_tp": 0.8265256881713867,
+        "iou_mean_gt": 0.555676893320831,
+        "iou_by_category": {
+          "ship": {
+            "mean_tp": 0.7808235623533764,
+            "mean_gt": 0.6638749061853855,
+            "n_tp": 126,
+            "n_gt": 154
+          },
+          "coast_ship": {
+            "mean_tp": 0.7351262730159117,
+            "mean_gt": 0.4332431237805973,
+            "n_tp": 89,
+            "n_gt": 165
+          },
+          "multi": {
+            "mean_tp": 0.6955165278793561,
+            "mean_gt": 0.5820879231193172,
+            "n_tp": 101,
+            "n_gt": 134
+          }
+        },
         "per_category_recall": {
           "ship": 0.8181818181818182,
-          "multi": 0.753731343283582,
-          "coast_ship": 0.5393939393939394
+          "coast_ship": 0.5393939393939394,
+          "multi": 0.753731343283582
         },
         "per_category_gt": {
           "ship": 154,
-          "multi": 134,
-          "coast_ship": 165
+          "coast_ship": 165,
+          "multi": 134
         },
         "fp_boxes_neg": 14,
         "fp_images_neg": 11,
@@ -7088,6 +7271,7 @@
       "name": "YOLOv8s 100 %",
       "short": "YOLO 100 %",
       "family": "YOLOv8s",
+      "kind": "supervised",
       "pct": 100,
       "n_train": 3877,
       "params": 11135987,
@@ -7124,6 +7308,14 @@
         0.7240568355536143,
         0.8143067226890756
       ],
+      "iou_mean_tp_ci": [
+        0.7252071407552382,
+        0.7521229528098283
+      ],
+      "iou_mean_gt_ci": [
+        0.5864972896741486,
+        0.6435710614583692
+      ],
       "tp": 367,
       "fp": 102,
       "fn": 108,
@@ -7136,15 +7328,40 @@
         "fn": 40,
         "tn": 475
       },
+      "iou_mean_tp": 0.7382493162025223,
+      "iou_median_tp": 0.7453657388687134,
+      "iou_p25_tp": 0.6573433876037598,
+      "iou_p75_tp": 0.8290632963180542,
+      "iou_mean_gt": 0.6157442659923905,
+      "iou_by_category": {
+        "ship": {
+          "mean_tp": 0.7814496085047722,
+          "mean_gt": 0.7085433445580593,
+          "n_tp": 136,
+          "n_gt": 154
+        },
+        "coast_ship": {
+          "mean_tp": 0.7431803135310903,
+          "mean_gt": 0.5232522567499898,
+          "n_tp": 102,
+          "n_gt": 167
+        },
+        "multi": {
+          "mean_tp": 0.6888058938721354,
+          "mean_gt": 0.6232449636830912,
+          "n_tp": 129,
+          "n_gt": 154
+        }
+      },
       "per_category_recall": {
         "ship": 0.8831168831168831,
-        "multi": 0.8376623376623377,
-        "coast_ship": 0.6107784431137725
+        "coast_ship": 0.6107784431137725,
+        "multi": 0.8376623376623377
       },
       "per_category_gt": {
         "ship": 154,
-        "multi": 154,
-        "coast_ship": 167
+        "coast_ship": 167,
+        "multi": 154
       },
       "fp_boxes_neg": 12,
       "fp_images_neg": 9,
@@ -7180,15 +7397,40 @@
           "fn": 35,
           "tn": 476
         },
+        "iou_mean_tp": 0.7410608358042581,
+        "iou_median_tp": 0.7540854215621948,
+        "iou_p25_tp": 0.6524525880813599,
+        "iou_p75_tp": 0.8310392498970032,
+        "iou_mean_gt": 0.6215186537167358,
+        "iou_by_category": {
+          "ship": {
+            "mean_tp": 0.7907979618893922,
+            "mean_gt": 0.720523641481028,
+            "n_tp": 137,
+            "n_gt": 154
+          },
+          "coast_ship": {
+            "mean_tp": 0.7254035565831246,
+            "mean_gt": 0.5494946124878797,
+            "n_tp": 109,
+            "n_gt": 165
+          },
+          "multi": {
+            "mean_tp": 0.6919517700488751,
+            "mean_gt": 0.5964231215306183,
+            "n_tp": 104,
+            "n_gt": 134
+          }
+        },
         "per_category_recall": {
           "ship": 0.8896103896103896,
-          "multi": 0.7761194029850746,
-          "coast_ship": 0.6606060606060606
+          "coast_ship": 0.6606060606060606,
+          "multi": 0.7761194029850746
         },
         "per_category_gt": {
           "ship": 154,
-          "multi": 134,
-          "coast_ship": 165
+          "coast_ship": 165,
+          "multi": 134
         },
         "fp_boxes_neg": 12,
         "fp_images_neg": 10,
@@ -7217,6 +7459,7 @@
       "name": "YOLO-World v2-s (zero-shot)",
       "short": "YOLO-World",
       "family": "YOLO-World v2-s",
+      "kind": "zero_shot",
       "pct": 0,
       "n_train": 0,
       "params": 12759880,
@@ -7256,6 +7499,14 @@
         0.0,
         0.0
       ],
+      "iou_mean_tp_ci": [
+        null,
+        null
+      ],
+      "iou_mean_gt_ci": [
+        2.255699645581751e-06,
+        0.000101647887851914
+      ],
       "tp": 0,
       "fp": 56,
       "fn": 475,
@@ -7268,15 +7519,40 @@
         "fn": 332,
         "tn": 448
       },
+      "iou_mean_tp": null,
+      "iou_median_tp": null,
+      "iou_p25_tp": null,
+      "iou_p75_tp": null,
+      "iou_mean_gt": 3.6324091304681805e-05,
+      "iou_by_category": {
+        "ship": {
+          "mean_tp": null,
+          "mean_gt": 0.0,
+          "n_tp": 0,
+          "n_gt": 154
+        },
+        "coast_ship": {
+          "mean_tp": null,
+          "mean_gt": 0.00010331702616601112,
+          "n_tp": 0,
+          "n_gt": 167
+        },
+        "multi": {
+          "mean_tp": null,
+          "mean_gt": 0.0,
+          "n_tp": 0,
+          "n_gt": 154
+        }
+      },
       "per_category_recall": {
         "ship": 0.0,
-        "multi": 0.0,
-        "coast_ship": 0.0
+        "coast_ship": 0.0,
+        "multi": 0.0
       },
       "per_category_gt": {
         "ship": 154,
-        "multi": 154,
-        "coast_ship": 167
+        "coast_ship": 167,
+        "multi": 154
       },
       "fp_boxes_neg": 38,
       "fp_images_neg": 36,
@@ -7312,15 +7588,40 @@
           "fn": 326,
           "tn": 445
         },
+        "iou_mean_tp": 0.9244412779808044,
+        "iou_median_tp": 0.9244412779808044,
+        "iou_p25_tp": 0.9244412779808044,
+        "iou_p75_tp": 0.9244412779808044,
+        "iou_mean_gt": 0.0020869764281151804,
+        "iou_by_category": {
+          "ship": {
+            "mean_tp": 0.9244412779808044,
+            "mean_gt": 0.006022855243343231,
+            "n_tp": 1,
+            "n_gt": 154
+          },
+          "coast_ship": {
+            "mean_tp": null,
+            "mean_gt": 0.00010836736037163064,
+            "n_tp": 0,
+            "n_gt": 165
+          },
+          "multi": {
+            "mean_tp": null,
+            "mean_gt": 0.0,
+            "n_tp": 0,
+            "n_gt": 134
+          }
+        },
         "per_category_recall": {
           "ship": 0.006493506493506494,
-          "multi": 0.0,
-          "coast_ship": 0.0
+          "coast_ship": 0.0,
+          "multi": 0.0
         },
         "per_category_gt": {
           "ship": 154,
-          "multi": 134,
-          "coast_ship": 165
+          "coast_ship": 165,
+          "multi": 134
         },
         "fp_boxes_neg": 46,
         "fp_images_neg": 41,
@@ -7345,10 +7646,202 @@
       }
     },
     {
+      "key": "yoloworld_ft",
+      "name": "YOLO-World v2-s fine-tuned (100 %)",
+      "short": "YOLO-World FT",
+      "family": "YOLO-World v2-s",
+      "kind": "finetuned",
+      "pct": 100,
+      "n_train": 3877,
+      "params": 12759880,
+      "ms_img": 79.22522406733711,
+      "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "prompt": "ship",
+      "f1_val_summary": 0.7367149758454107,
+      "threshold_summary": 0.35,
+      "threshold": 0.35,
+      "f1_val": 0.7367149758454107,
+      "n_pred_test": 1714,
+      "map50": 0.7666900967981025,
+      "map50_95": 0.36787415360661735,
+      "ap50_small": 0.7428365271971837,
+      "ap50_medium": 0.7656652598990416,
+      "ap_by_iou": {
+        "0.50": 0.7666900967981025,
+        "0.55": 0.7103371992558855,
+        "0.60": 0.6403095520397877,
+        "0.65": 0.5477383962471746,
+        "0.70": 0.4151219902645659,
+        "0.75": 0.3129645206659165,
+        "0.80": 0.18331193238679613,
+        "0.85": 0.0792634263921678,
+        "0.90": 0.02242099143824151,
+        "0.95": 0.0005834305775351822
+      },
+      "f1_ci": [
+        0.6912599179639866,
+        0.7797354566730824
+      ],
+      "precision_ci": [
+        0.7639739196335898,
+        0.8536037721727415
+      ],
+      "recall_ci": [
+        0.6217064464079161,
+        0.7271117090546958
+      ],
+      "iou_mean_tp_ci": [
+        0.7204017766016094,
+        0.7473895058810716
+      ],
+      "iou_mean_gt_ci": [
+        0.5016376932587522,
+        0.5679361714041148
+      ],
+      "tp": 321,
+      "fp": 76,
+      "fn": 154,
+      "precision": 0.8085642317380353,
+      "recall": 0.6757894736842105,
+      "f1": 0.7362385321100917,
+      "confusion": {
+        "tp": 262,
+        "fp": 4,
+        "fn": 85,
+        "tn": 480
+      },
+      "iou_mean_tp": 0.7333569220293348,
+      "iou_median_tp": 0.7397423982620239,
+      "iou_p25_tp": 0.6503416299819946,
+      "iou_p75_tp": 0.8195492029190063,
+      "iou_mean_gt": 0.5351554401611027,
+      "iou_by_category": {
+        "ship": {
+          "mean_tp": 0.7663191097267603,
+          "mean_gt": 0.604849168716313,
+          "n_tp": 118,
+          "n_gt": 154
+        },
+        "coast_ship": {
+          "mean_tp": 0.7363378837190825,
+          "mean_gt": 0.42396657998690346,
+          "n_tp": 87,
+          "n_gt": 167
+        },
+        "multi": {
+          "mean_tp": 0.6975906994836084,
+          "mean_gt": 0.5860366443921994,
+          "n_tp": 116,
+          "n_gt": 154
+        }
+      },
+      "per_category_recall": {
+        "ship": 0.7662337662337663,
+        "coast_ship": 0.5209580838323353,
+        "multi": 0.7532467532467533
+      },
+      "per_category_gt": {
+        "ship": 154,
+        "coast_ship": 167,
+        "multi": 154
+      },
+      "fp_boxes_neg": 5,
+      "fp_images_neg": 4,
+      "n_neg_images": 484,
+      "fp_per_neg_image": 0.010330578512396695,
+      "pct_neg_images_fp": 0.008264462809917356,
+      "fp_by_background": {
+        "coast": 4,
+        "land": 0,
+        "water": 1
+      },
+      "fp_by_background_img": {
+        "coast": 3,
+        "land": 0,
+        "water": 1
+      },
+      "n_background_images": {
+        "coast": 170,
+        "land": 161,
+        "water": 153
+      },
+      "val_stats": {
+        "threshold": 0.35,
+        "tp": 305,
+        "fp": 70,
+        "fn": 148,
+        "precision": 0.8133333333333334,
+        "recall": 0.673289183222958,
+        "f1": 0.7367149758454107,
+        "confusion": {
+          "tp": 259,
+          "fp": 6,
+          "fn": 86,
+          "tn": 480
+        },
+        "iou_mean_tp": 0.7410955503338673,
+        "iou_median_tp": 0.7570324540138245,
+        "iou_p25_tp": 0.6553101539611816,
+        "iou_p75_tp": 0.8352189064025879,
+        "iou_mean_gt": 0.5345143989616672,
+        "iou_by_category": {
+          "ship": {
+            "mean_tp": 0.7713143615449061,
+            "mean_gt": 0.6234578310282199,
+            "n_tp": 122,
+            "n_gt": 154
+          },
+          "coast_ship": {
+            "mean_tp": 0.7336306746086377,
+            "mean_gt": 0.434903186379057,
+            "n_tp": 89,
+            "n_gt": 165
+          },
+          "multi": {
+            "mean_tp": 0.7089431989700237,
+            "mean_gt": 0.5549514253637684,
+            "n_tp": 94,
+            "n_gt": 134
+          }
+        },
+        "per_category_recall": {
+          "ship": 0.7922077922077922,
+          "coast_ship": 0.5393939393939394,
+          "multi": 0.7014925373134329
+        },
+        "per_category_gt": {
+          "ship": 154,
+          "coast_ship": 165,
+          "multi": 134
+        },
+        "fp_boxes_neg": 7,
+        "fp_images_neg": 6,
+        "n_neg_images": 486,
+        "fp_per_neg_image": 0.01440329218106996,
+        "pct_neg_images_fp": 0.012345679012345678,
+        "fp_by_background": {
+          "coast": 2,
+          "land": 1,
+          "water": 4
+        },
+        "fp_by_background_img": {
+          "coast": 2,
+          "land": 1,
+          "water": 3
+        },
+        "n_background_images": {
+          "coast": 170,
+          "land": 162,
+          "water": 154
+        }
+      }
+    },
+    {
       "key": "gdino",
       "name": "Grounding DINO Tiny (zero-shot)",
       "short": "GDINO",
       "family": "Grounding DINO Tiny",
+      "kind": "zero_shot",
       "pct": 0,
       "n_train": 0,
       "params": 172250626,
@@ -7388,6 +7881,14 @@
         0.3081561243427157,
         0.4302630397701769
       ],
+      "iou_mean_tp_ci": [
+        0.7029201222309566,
+        0.7383893703648857
+      ],
+      "iou_mean_gt_ci": [
+        0.24401197485794576,
+        0.3367137010133387
+      ],
       "tp": 174,
       "fp": 683,
       "fn": 301,
@@ -7400,15 +7901,40 @@
         "fn": 56,
         "tn": 127
       },
+      "iou_mean_tp": 0.7205485941349775,
+      "iou_median_tp": 0.738936185836792,
+      "iou_p25_tp": 0.6378634572029114,
+      "iou_p75_tp": 0.804999589920044,
+      "iou_mean_gt": 0.2899941917745692,
+      "iou_by_category": {
+        "ship": {
+          "mean_tp": 0.7185204612172168,
+          "mean_gt": 0.4578991567968488,
+          "n_tp": 92,
+          "n_gt": 154
+        },
+        "coast_ship": {
+          "mean_tp": 0.7092061415314674,
+          "mean_gt": 0.16052876529084495,
+          "n_tp": 32,
+          "n_gt": 167
+        },
+        "multi": {
+          "mean_tp": 0.7315395283699035,
+          "mean_gt": 0.2624835528742504,
+          "n_tp": 50,
+          "n_gt": 154
+        }
+      },
       "per_category_recall": {
         "ship": 0.5974025974025974,
-        "multi": 0.3246753246753247,
-        "coast_ship": 0.19161676646706588
+        "coast_ship": 0.19161676646706588,
+        "multi": 0.3246753246753247
       },
       "per_category_gt": {
         "ship": 154,
-        "multi": 154,
-        "coast_ship": 167
+        "coast_ship": 167,
+        "multi": 154
       },
       "fp_boxes_neg": 451,
       "fp_images_neg": 357,
@@ -7444,15 +7970,40 @@
           "fn": 52,
           "tn": 130
         },
+        "iou_mean_tp": 0.7169880745587526,
+        "iou_median_tp": 0.7190223932266235,
+        "iou_p25_tp": 0.6361061334609985,
+        "iou_p75_tp": 0.7994354963302612,
+        "iou_mean_gt": 0.274003173096327,
+        "iou_by_category": {
+          "ship": {
+            "mean_tp": 0.7275734706358477,
+            "mean_gt": 0.43660544575384425,
+            "n_tp": 88,
+            "n_gt": 154
+          },
+          "coast_ship": {
+            "mean_tp": 0.6689031881255072,
+            "mean_gt": 0.17091969455227213,
+            "n_tp": 37,
+            "n_gt": 165
+          },
+          "multi": {
+            "mean_tp": 0.7398968838356637,
+            "mean_gt": 0.2140630534732777,
+            "n_tp": 37,
+            "n_gt": 134
+          }
+        },
         "per_category_recall": {
           "ship": 0.5714285714285714,
-          "multi": 0.27611940298507465,
-          "coast_ship": 0.22424242424242424
+          "coast_ship": 0.22424242424242424,
+          "multi": 0.27611940298507465
         },
         "per_category_gt": {
           "ship": 154,
-          "multi": 134,
-          "coast_ship": 165
+          "coast_ship": 165,
+          "multi": 134
         },
         "fp_boxes_neg": 424,
         "fp_images_neg": 356,
@@ -7478,16 +8029,17 @@
     }
   ],
   "figures": {
-    "mosaico": "/home/andres/Desktop/vision-por-computador/guia-5/parcial-2/figuras/01_mosaico_dataset.png",
-    "tamano_cajas": "/home/andres/Desktop/vision-por-computador/guia-5/parcial-2/figuras/02_tamano_cajas.png",
-    "curvas_entrenamiento": "/home/andres/Desktop/vision-por-computador/guia-5/parcial-2/figuras/03_curvas_entrenamiento.png",
-    "curva_datos": "/home/andres/Desktop/vision-por-computador/guia-5/parcial-2/figuras/04_curva_datos_zeroshot.png",
-    "prf1": "/home/andres/Desktop/vision-por-computador/guia-5/parcial-2/figuras/05_barras_prf1.png",
-    "confusion": "/home/andres/Desktop/vision-por-computador/guia-5/parcial-2/figuras/06_matrices_confusion.png",
-    "fp_fondo": "/home/andres/Desktop/vision-por-computador/guia-5/parcial-2/figuras/07_fp_por_fondo.png",
-    "lado_a_lado": "/home/andres/Desktop/vision-por-computador/guia-5/parcial-2/figuras/08_lado_a_lado.png",
-    "errores": "/home/andres/Desktop/vision-por-computador/guia-5/parcial-2/figuras/09_errores_comparados.png",
-    "velocidad": "/home/andres/Desktop/vision-por-computador/guia-5/parcial-2/figuras/10_velocidad_map.png"
+    "mosaico": "C:\\Users\\USER\\Desktop\\uni\\semestre 9\\vision por computadora\\entregable 1\\vision-por-computador\\guia-5\\parcial-2\\figuras\\01_mosaico_dataset.png",
+    "tamano_cajas": "C:\\Users\\USER\\Desktop\\uni\\semestre 9\\vision por computadora\\entregable 1\\vision-por-computador\\guia-5\\parcial-2\\figuras\\02_tamano_cajas.png",
+    "curvas_entrenamiento": "C:\\Users\\USER\\Desktop\\uni\\semestre 9\\vision por computadora\\entregable 1\\vision-por-computador\\guia-5\\parcial-2\\figuras\\03_curvas_entrenamiento.png",
+    "curva_datos": "C:\\Users\\USER\\Desktop\\uni\\semestre 9\\vision por computadora\\entregable 1\\vision-por-computador\\guia-5\\parcial-2\\figuras\\04_curva_datos_zeroshot.png",
+    "prf1": "C:\\Users\\USER\\Desktop\\uni\\semestre 9\\vision por computadora\\entregable 1\\vision-por-computador\\guia-5\\parcial-2\\figuras\\05_barras_prf1.png",
+    "iou": "C:\\Users\\USER\\Desktop\\uni\\semestre 9\\vision por computadora\\entregable 1\\vision-por-computador\\guia-5\\parcial-2\\figuras\\11_iou_medio.png",
+    "confusion": "C:\\Users\\USER\\Desktop\\uni\\semestre 9\\vision por computadora\\entregable 1\\vision-por-computador\\guia-5\\parcial-2\\figuras\\06_matrices_confusion.png",
+    "fp_fondo": "C:\\Users\\USER\\Desktop\\uni\\semestre 9\\vision por computadora\\entregable 1\\vision-por-computador\\guia-5\\parcial-2\\figuras\\07_fp_por_fondo.png",
+    "lado_a_lado": "C:\\Users\\USER\\Desktop\\uni\\semestre 9\\vision por computadora\\entregable 1\\vision-por-computador\\guia-5\\parcial-2\\figuras\\08_lado_a_lado.png",
+    "errores": "C:\\Users\\USER\\Desktop\\uni\\semestre 9\\vision por computadora\\entregable 1\\vision-por-computador\\guia-5\\parcial-2\\figuras\\09_errores_comparados.png",
+    "velocidad": "C:\\Users\\USER\\Desktop\\uni\\semestre 9\\vision por computadora\\entregable 1\\vision-por-computador\\guia-5\\parcial-2\\figuras\\10_velocidad_map.png"
   },
   "data_curve": {
     "zero_shot": {
@@ -7495,6 +8047,7 @@
       "name": "Grounding DINO Tiny (zero-shot)",
       "short": "GDINO",
       "family": "Grounding DINO Tiny",
+      "kind": "zero_shot",
       "pct": 0,
       "n_train": 0,
       "params": 172250626,
@@ -7534,6 +8087,14 @@
         0.3081561243427157,
         0.4302630397701769
       ],
+      "iou_mean_tp_ci": [
+        0.7029201222309566,
+        0.7383893703648857
+      ],
+      "iou_mean_gt_ci": [
+        0.24401197485794576,
+        0.3367137010133387
+      ],
       "tp": 174,
       "fp": 683,
       "fn": 301,
@@ -7546,15 +8107,40 @@
         "fn": 56,
         "tn": 127
       },
+      "iou_mean_tp": 0.7205485941349775,
+      "iou_median_tp": 0.738936185836792,
+      "iou_p25_tp": 0.6378634572029114,
+      "iou_p75_tp": 0.804999589920044,
+      "iou_mean_gt": 0.2899941917745692,
+      "iou_by_category": {
+        "ship": {
+          "mean_tp": 0.7185204612172168,
+          "mean_gt": 0.4578991567968488,
+          "n_tp": 92,
+          "n_gt": 154
+        },
+        "coast_ship": {
+          "mean_tp": 0.7092061415314674,
+          "mean_gt": 0.16052876529084495,
+          "n_tp": 32,
+          "n_gt": 167
+        },
+        "multi": {
+          "mean_tp": 0.7315395283699035,
+          "mean_gt": 0.2624835528742504,
+          "n_tp": 50,
+          "n_gt": 154
+        }
+      },
       "per_category_recall": {
         "ship": 0.5974025974025974,
-        "multi": 0.3246753246753247,
-        "coast_ship": 0.19161676646706588
+        "coast_ship": 0.19161676646706588,
+        "multi": 0.3246753246753247
       },
       "per_category_gt": {
         "ship": 154,
-        "multi": 154,
-        "coast_ship": 167
+        "coast_ship": 167,
+        "multi": 154
       },
       "fp_boxes_neg": 451,
       "fp_images_neg": 357,
@@ -7590,15 +8176,40 @@
           "fn": 52,
           "tn": 130
         },
+        "iou_mean_tp": 0.7169880745587526,
+        "iou_median_tp": 0.7190223932266235,
+        "iou_p25_tp": 0.6361061334609985,
+        "iou_p75_tp": 0.7994354963302612,
+        "iou_mean_gt": 0.274003173096327,
+        "iou_by_category": {
+          "ship": {
+            "mean_tp": 0.7275734706358477,
+            "mean_gt": 0.43660544575384425,
+            "n_tp": 88,
+            "n_gt": 154
+          },
+          "coast_ship": {
+            "mean_tp": 0.6689031881255072,
+            "mean_gt": 0.17091969455227213,
+            "n_tp": 37,
+            "n_gt": 165
+          },
+          "multi": {
+            "mean_tp": 0.7398968838356637,
+            "mean_gt": 0.2140630534732777,
+            "n_tp": 37,
+            "n_gt": 134
+          }
+        },
         "per_category_recall": {
           "ship": 0.5714285714285714,
-          "multi": 0.27611940298507465,
-          "coast_ship": 0.22424242424242424
+          "coast_ship": 0.22424242424242424,
+          "multi": 0.27611940298507465
         },
         "per_category_gt": {
           "ship": 154,
-          "multi": 134,
-          "coast_ship": 165
+          "coast_ship": 165,
+          "multi": 134
         },
         "fp_boxes_neg": 424,
         "fp_images_neg": 356,
@@ -7646,5 +8257,6 @@
     ]
   ],
   "best_zero_shot": "gdino",
-  "best_yolo": "yolo_100"
+  "best_yolo": "yolo_100",
+  "best_finetuned": "yoloworld_ft"
 }
